@@ -37,12 +37,14 @@
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;width:100%;max-width:100%}
 body{
   font-family:var(--font-body);
   background:var(--bg);
   color:var(--text);
   overflow-x:hidden;
+  width:100%;
+  max-width:100%;
   line-height:1.6;
 }
 a{color:inherit;text-decoration:none}
@@ -125,14 +127,15 @@ body::before{
 .nav-cta{
   padding:10px 22px !important;
   background:var(--grad1) !important;
-  color:#fff !important;
+  color:#000000 !important;
   border-radius:10px !important;
-  font-weight:600 !important;
+  font-weight:700 !important;
   box-shadow:0 4px 20px rgba(56,217,245,0.25);
   transition:transform 0.2s, box-shadow 0.2s !important;
 }
 .nav-cta:hover{
   transform:translateY(-2px) !important;
+  color:#000000 !important;
   box-shadow:0 8px 30px rgba(56,217,245,0.35) !important;
 }
 .hamburger{
@@ -266,10 +269,11 @@ body::before{
 .btn:hover::after{background:rgba(255,255,255,0.08)}
 .btn-primary{
   background:var(--grad1);
-  color:#fff;
+  color:#000000 !important;
+  font-weight:700;
   box-shadow:0 8px 30px rgba(56,217,245,0.25);
 }
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(56,217,245,0.35)}
+.btn-primary:hover{transform:translateY(-3px);color:#000000 !important;box-shadow:0 14px 40px rgba(56,217,245,0.35)}
 .btn-outline{
   background:transparent;
   color:var(--text);
@@ -284,10 +288,11 @@ body::before{
 .btn-ghost:hover{background:rgba(255,255,255,0.08)}
 .btn-wa{
   background:linear-gradient(135deg,#25d366,#128c7e);
-  color:#fff;
+  color:#000000 !important;
+  font-weight:700;
   box-shadow:0 8px 30px rgba(37,211,102,0.3);
 }
-.btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(37,211,102,0.4)}
+.btn-wa:hover{transform:translateY(-3px);color:#000000 !important;box-shadow:0 14px 40px rgba(37,211,102,0.4)}
 .btn svg{width:18px;height:18px;flex-shrink:0}
 
 /* Cards */
@@ -489,7 +494,7 @@ body::before{
   padding:10px 16px;
   font-size:0.75rem;
   font-weight:700;
-  color:#fff;
+  color:#000000;
   display:flex;align-items:center;gap:6px;
   box-shadow:0 8px 30px rgba(0,0,0,0.4);
   animation:float2 5s ease-in-out infinite;
@@ -1175,14 +1180,48 @@ body::before{
 
 /* Section header alignment */
 .section-header{margin-bottom:56px}
-7.section-header.center{text-align:center}
+.section-header.center{text-align:center}
 .section-header.center .lead{margin:0 auto}
 
+/* Priority Flagship Card & Experience Timeline */
+.priority-card{
+  border-color:rgba(56,217,245,0.45) !important;
+  box-shadow:0 0 36px rgba(56,217,245,0.14);
+}
+.priority-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;
+  border-radius:100px;
+  font-size:0.7rem;
+  font-weight:800;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,#00ff94,#38d9f5);
+  color:#000000;
+  margin-bottom:12px;
+}
+.exp-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.exp-card{padding:28px;border-radius:var(--r2)}
+.exp-period{font-family:var(--font-mono);font-size:0.7rem;color:var(--accent3);margin-bottom:8px;letter-spacing:0.06em}
+.exp-role{font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.exp-org{font-size:0.84rem;color:var(--accent);font-weight:600;margin-bottom:10px}
+.exp-desc{font-size:0.82rem;color:var(--muted);line-height:1.65}
+
 /* ============================================================
-   RESPONSIVE
+   RESPONSIVE & MOBILE OVERFLOW PREVENTION
    ============================================================ */
+.page, section, .footer{overflow-x:clip;max-width:100%}
+.grid-2 > *, .grid-3 > *, .grid-4 > *,
+.hero-content > *, .why-grid > *, .about-split > *,
+.contact-split > *, .projects-grid > *, .portfolio-grid > *,
+.services-grid > *, .services-detail-grid > *, .exp-timeline > *,
+.contact-info-card, .contact-info-card > div { min-width: 0; }
+.contact-info-val, .contact-info-val a, .portfolio-url, .project-link {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 @media(max-width:1024px){
-  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-4,.exp-timeline{grid-template-columns:repeat(2,1fr)}
   .hero-content,.why-grid,.about-split,.contact-split,.careers-hero-content{grid-template-columns:1fr;gap:40px}
   .hero-visual{display:none}
   .services-grid,.projects-grid,.portfolio-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr)}
@@ -1196,7 +1235,7 @@ body::before{
 @media(max-width:768px){
   .nav-links,.nav-cta{display:none}
   .hamburger{display:flex}
-  .services-grid,.projects-grid,.portfolio-grid,.testimonials-grid,.grid-2,.grid-3,.mv-cards,.form-row{grid-template-columns:1fr}
+  .services-grid,.projects-grid,.portfolio-grid,.testimonials-grid,.grid-2,.grid-3,.mv-cards,.form-row,.exp-timeline{grid-template-columns:1fr}
   .hero-stats{flex-direction:column;gap:20px}
   .footer-grid{grid-template-columns:1fr}
   .footer-bottom{flex-direction:column;gap:12px;text-align:center}
@@ -1208,6 +1247,9 @@ body::before{
   .testi-featured-text{font-size:1rem}
   .job-card{flex-direction:column;align-items:flex-start}
   .contact-quick{flex-direction:column}
+  .reveal-left, .reveal-right { transform: translateY(24px); }
+  .hero-glow, .hero-glow2 { display: none; }
+  .contact-form-card { padding: 24px 18px; }
 }
 @media(max-width:480px){
   .perks-grid{grid-template-columns:1fr}
@@ -1224,13 +1266,29 @@ body::before{
 .btn:active { opacity: 0.85; transform: scale(0.97); }
 
 /* Ensure all interactive elements are above canvas */
-.nav, .mobile-menu, .page, footer, .floating-wa {
+.nav, .mobile-menu, .page, footer {
   position: relative;
   z-index: 10;
 }
-.nav { z-index: 1000; }
-.mobile-menu { z-index: 999; }
+.nav { position: fixed; z-index: 1000; max-width: 100vw; }
+.mobile-menu { position: fixed; z-index: 999; }
 .page { z-index: 10; }
+.floating-wa {
+  position: fixed !important;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  right: 16px !important;
+  z-index: 1100 !important;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#25d366,#128c7e);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  transition: transform 0.3s;
+  animation: float2 4s ease-in-out infinite;
+}
 
 /* Prevent glass-card tilt from blocking child clicks */
 .glass-card { isolation: isolate; }
@@ -1248,8 +1306,15 @@ body::before{
 @media(max-width:768px){
   .nav-links { display: none !important; }
   .hamburger { display: flex !important; }
-  /* Floating WA button: keep accessible on small screens */
-  .floating-wa { bottom: 20px !important; right: 16px !important; width:50px !important; height:50px !important; }
+  /* Floating WA button: always pinned cleanly in bottom-right viewport */
+  .floating-wa {
+    position: fixed !important;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+    width: 50px !important;
+    height: 50px !important;
+    z-index: 1100 !important;
+  }
 }
 
 /* Fix button overflow on small screens */
@@ -1257,7 +1322,7 @@ body::before{
   .btn { width:100%; justify-content:center; font-size:0.85rem; }
   .hero-actions, .contact-quick { flex-direction:column; gap:10px; }
   .job-actions .btn { padding:10px 14px; font-size:0.78rem; }
-  section .container { padding: 0 16px; }
+  section .container { padding: 0 16px; width: 100%; }
 }
 
 /* Hamburger → X animation */
@@ -1342,7 +1407,7 @@ body::before{
         <div>
           <div class="hero-badge">
             <span class="dot"></span>
-            Available for New Projects in 2026
+            Engineering Enterprise LMS &amp; High-Speed Web Systems
           </div>
           <h1 class="heading-xl hero-title">
             Helping Businesses<br>
@@ -1350,7 +1415,7 @@ body::before{
             With Modern Websites
           </h1>
           <p class="lead hero-lead">
-            We craft high-performance, visually stunning websites that convert visitors into customers. Premium web development built for businesses that mean business.
+            We craft high-performance, visually stunning websites, e-commerce funnels, and large-scale LMS platforms that convert visitors into customers.
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="showPage('contact')">
@@ -1364,15 +1429,15 @@ body::before{
           </div>
           <div class="hero-stats">
             <div>
-              <div class="hero-stat-num">50+</div>
+              <div class="hero-stat-num">65+</div>
               <div class="hero-stat-label">Projects Delivered</div>
             </div>
             <div>
-              <div class="hero-stat-num">40+</div>
+              <div class="hero-stat-num">45+</div>
               <div class="hero-stat-label">Happy Clients</div>
             </div>
             <div>
-              <div class="hero-stat-num">3+</div>
+              <div class="hero-stat-num">4+</div>
               <div class="hero-stat-label">Years of Experience</div>
             </div>
           </div>
@@ -1550,7 +1615,30 @@ body::before{
         <p class="lead" style="margin:16px auto 0">A glimpse into our work across industries — each project built with precision and purpose.</p>
       </div>
       <div class="projects-grid">
-       
+
+        <!-- PRIORITY #1: Large-Scale Enterprise LMS Platform -->
+        <div class="glass-card project-card priority-card reveal">
+          <div class="project-img" style="background:linear-gradient(135deg,#07192f,#0e7490,#4f46e5)">
+            <div class="project-img-inner">🎓</div>
+          </div>
+          <div class="project-body">
+            <div class="priority-badge">🔥 Priority • Active Large-Scale LMS</div>
+            <div class="project-industry">Enterprise SaaS &amp; EdTech LMS</div>
+            <div class="project-title">
+              Enterprise LMS Platform — Multi-Role Learning &amp; QA Engineering
+            </div>
+            <div class="project-desc">
+              Currently spearheading a large-scale Enterprise Learning Management System in production — powering student &amp; trainer portals, automated quiz/assessment engines, batch pipelines, and strict multi-role QA validation.
+            </div>
+            <a href="javascript:void(0)" onclick="return showPage('portfolio')" class="project-link">
+              View Priority Case Study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
         <!-- Royal Stores (Client Project) -->
         <div class="glass-card project-card reveal">
           <div class="project-img" style="background:linear-gradient(135deg,#0a192f,#1e3a8a)">
@@ -1828,49 +1916,79 @@ body::before{
           <div class="eyebrow">Founder</div>
           <h2 class="heading-md" style="margin-bottom:20px">Meet <span class="grad-text">Mahin Saiyed</span></h2>
           <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:20px">
-            Mahin Saiyed is the founder and lead developer behind SaiyedWebCoders. A self-driven web developer from Gujarat, India with a deep passion for building clean, functional, and visually impressive websites.
+            Mahin Saiyed is the founder and lead developer behind SaiyedWebCoders — a WordPress Engineer, Full-Stack Web Developer, and Manual QA Specialist from Ahmedabad, Gujarat, India.
           </p>
           <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:24px">
-            With years of hands-on experience across dozens of projects — from local shops to growing startups — Mahin understands that a great website isn't just about aesthetics. It's about creating a digital tool that actively drives business growth.
+            With 4+ years of hands-on experience across 65+ projects — from high-converting Ahmedabad e-commerce storefronts and B2B export platforms to currently engineering &amp; QA-testing a large-scale Enterprise LMS platform — Mahin treats website speed, Core Web Vitals, and zero-bug reliability as core business drivers.
           </p>
           <p style="color:var(--muted);font-size:0.9rem;line-height:1.8">
-            His philosophy is simple: every business deserves a website that works as hard as the owner does.
+            His philosophy is simple: every business deserves a fast, bug-free digital platform that works as hard as the owner does.
           </p>
           <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
             <a href="https://mahinsaiyed.netlify.app" target="_blank" class="btn btn-outline">View Portfolio →</a>
+            <a href="https://www.linkedin.com/in/mahin-saiyed" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile →</a>
             <button class="btn btn-primary" onclick="showPage('contact')">Work Together</button>
           </div>
         </div>
         <div class="reveal-right">
           <div class="glass-card founder-card">
-            <div class="founder-avatar">M</div>
+            <div class="founder-avatar" style="color:#000000">M</div>
             <div class="founder-name">Mahin Saiyed</div>
-            <div class="founder-title">Founder & Lead Developer</div>
-            <div style="margin:16px 0;font-size:0.82rem;color:var(--muted);line-height:1.7">"Every great business deserves a great website. My mission is to make that possible for everyone."</div>
+            <div class="founder-title">Founder, WordPress Engineer &amp; QA Specialist</div>
+            <div style="margin:16px 0;font-size:0.82rem;color:var(--muted);line-height:1.7">"Every great business deserves a fast, reliable website. My mission is to engineer digital platforms that convert."</div>
             <div class="tech-tags">
-              <span class="tag">HTML/CSS</span>
-              <span class="tag tag-purple">JavaScript</span>
-              <span class="tag tag-green">React</span>
-              <span class="tag">WordPress</span>
-              <span class="tag tag-purple">Figma</span>
-              <span class="tag tag-green">Node.js</span>
-              <span class="tag">SEO</span>
+              <span class="tag">Enterprise LMS</span>
+              <span class="tag tag-purple">Manual &amp; UI QA</span>
+              <span class="tag tag-green">WordPress / PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag tag-purple">HTML/CSS/JS</span>
+              <span class="tag tag-green">Core Web Vitals</span>
+              <span class="tag">React / Node.js</span>
+              <span class="tag tag-purple">Technical SEO</span>
             </div>
             <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-around">
               <div style="text-align:center">
-                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--accent)">50+</div>
+                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--accent)">65+</div>
                 <div style="font-size:0.75rem;color:var(--muted)">Projects</div>
               </div>
               <div style="text-align:center">
-                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--accent2)">40+</div>
+                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--accent2)">45+</div>
                 <div style="font-size:0.75rem;color:var(--muted)">Clients</div>
               </div>
               <div style="text-align:center">
-                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--accent3)">3+</div>
+                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--accent3)">4+</div>
                 <div style="font-size:0.75rem;color:var(--muted)">Years Exp.</div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="divider" style="margin:64px 0"></div>
+
+      <!-- Updated Experience & Engineering Timeline -->
+      <div class="reveal" style="margin-bottom:24px;text-align:center">
+        <div class="eyebrow" style="justify-content:center">2025 – 2026 Experience</div>
+        <h2 class="heading-md">Recent Engineering &amp; <span class="grad-text">Leadership Roles</span></h2>
+      </div>
+      <div class="exp-timeline reveal">
+        <div class="glass-card exp-card priority-card">
+          <div class="exp-period">JUL 2026 – PRESENT · ACTIVE</div>
+          <div class="exp-role">QA Tester &amp; WordPress LMS Developer</div>
+          <div class="exp-org">Hanaya Skills Private Limited</div>
+          <div class="exp-desc">Leading large-scale WordPress LMS development workflows &amp; comprehensive Manual/UI/Functional QA testing across assessments, batch management, instructor dashboards, and multi-role learner portals.</div>
+        </div>
+        <div class="glass-card exp-card">
+          <div class="exp-period">DEC 2025 – JUN 2026</div>
+          <div class="exp-role">WordPress Developer</div>
+          <div class="exp-org">Zarwebcoders</div>
+          <div class="exp-desc">Delivered end-to-end WordPress client websites, custom themes &amp; plugin extensions, server deployments, security hardening, and Core Web Vitals performance tuning.</div>
+        </div>
+        <div class="glass-card exp-card">
+          <div class="exp-period">ONGOING · AHMEDABAD</div>
+          <div class="exp-role">Founder &amp; Lead Web Architect</div>
+          <div class="exp-org">SaiyedWebCoders</div>
+          <div class="exp-desc">Partnering with B2B exporters, D2C brands, and local Ahmedabad businesses to ship sub-second storefronts, WhatsApp conversion funnels, and scalable custom web applications.</div>
         </div>
       </div>
 
@@ -2081,6 +2199,7 @@ body::before{
 
       <div class="filter-tabs reveal">
         <button class="filter-tab active" onclick="filterPortfolio(this,'all')">All Projects</button>
+        <button class="filter-tab" onclick="filterPortfolio(this,'lms')">🔥 Enterprise &amp; LMS</button>
         <button class="filter-tab" onclick="filterPortfolio(this,'ecommerce')">E-Commerce</button>
         <button class="filter-tab" onclick="filterPortfolio(this,'services')">Services</button>
         <button class="filter-tab" onclick="filterPortfolio(this,'business')">Business</button>
@@ -2089,6 +2208,23 @@ body::before{
       </div>
 
       <div class="portfolio-grid" id="portfolioGrid">
+        <!-- PRIORITY #1: Large-Scale Enterprise LMS Platform (Currently Active) -->
+        <div class="glass-card portfolio-card priority-card reveal" data-cat="lms">
+          <div class="portfolio-img" style="background:linear-gradient(135deg,#07192f,#0e7490,#4f46e5)">
+            <span style="z-index:1">🎓</span>
+            <div class="portfolio-overlay">
+              <button class="btn btn-primary" style="padding:8px 16px;font-size:0.78rem" onclick="showPage('contact')">Discuss LMS Project →</button>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="priority-badge">🔥 Priority • Active Large-Scale LMS</div>
+            <div class="portfolio-cat">Enterprise SaaS / WordPress LMS</div>
+            <div class="portfolio-title">Enterprise LMS Platform — Multi-Role Learning &amp; QA Engineering</div>
+            <div class="portfolio-desc">Actively building &amp; QA-engineering a large-scale multi-role SaaS Learning Management System — covering learner dashboards, instructor portals, dynamic quiz/assessment blueprints, batch enrollments, and automated end-to-end quality assurance.</div>
+            <a href="javascript:void(0)" onclick="return showPage('contact')" class="portfolio-url">⚡ Currently Active Enterprise Flagship</a>
+          </div>
+        </div>
+
         <!-- Royal Stores (Client E-Commerce) -->
         <div class="glass-card portfolio-card reveal" data-cat="ecommerce">
           <div class="portfolio-img" style="background:linear-gradient(135deg,#0a192f,#1e3a8a)">
@@ -2252,6 +2388,86 @@ body::before{
             <span class="portfolio-url" style="cursor:default">🏷️ Private Project</span>
           </div>
         </div>
+
+        <!-- FabriBond Plus Multilingual Website -->
+        <div class="glass-card portfolio-card reveal" data-cat="ecommerce">
+          <div class="portfolio-img" style="background:linear-gradient(135deg,#2b0f05,#9a3412)">
+            <span style="z-index:1">🌐</span>
+            <div class="portfolio-overlay">
+              <a href="https://fabribond.netlify.app/" target="_blank" class="btn btn-primary" style="padding:8px 16px;font-size:0.78rem">Visit Live Site →</a>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-cat">Multilingual D2C &amp; B2B Storefront</div>
+            <div class="portfolio-title">FabriBond Plus — Multilingual Official Store (EN/HI/GU)</div>
+            <div class="portfolio-desc">Full multilingual product showcase &amp; order portal supporting English, Hindi, and Gujarati buyers across India.</div>
+            <a href="https://fabribond.netlify.app/" target="_blank" class="portfolio-url">🔗 fabribond.netlify.app</a>
+          </div>
+        </div>
+
+        <!-- Royal Stores Digital Visiting Card -->
+        <div class="glass-card portfolio-card reveal" data-cat="landing">
+          <div class="portfolio-img" style="background:linear-gradient(135deg,#091e3a,#1e3a8a)">
+            <span style="z-index:1">📲</span>
+            <div class="portfolio-overlay">
+              <a href="https://mahinsaiyed.github.io/" target="_blank" class="btn btn-primary" style="padding:8px 16px;font-size:0.78rem">Visit Live Site →</a>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-cat">QR Digital Visiting Card</div>
+            <div class="portfolio-title">Royal Stores — QR Digital Visiting Card &amp; Catalog</div>
+            <div class="portfolio-desc">Instant QR-scanned mobile storefront &amp; digital business card engineered for walk-in and wholesale customers.</div>
+            <a href="https://mahinsaiyed.github.io/" target="_blank" class="portfolio-url">🔗 mahinsaiyed.github.io</a>
+          </div>
+        </div>
+
+        <!-- PHP-SQL Shoe Store -->
+        <div class="glass-card portfolio-card reveal" data-cat="ecommerce">
+          <div class="portfolio-img" style="background:linear-gradient(135deg,#0f172a,#312e81)">
+            <span style="z-index:1">👟</span>
+            <div class="portfolio-overlay">
+              <a href="https://github.com/MahinSaiyed/PHP-SQL-shoe-store" target="_blank" class="btn btn-primary" style="padding:8px 16px;font-size:0.78rem">View GitHub →</a>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-cat">PHP MVC / MySQL E-Commerce</div>
+            <div class="portfolio-title">PHP-SQL Shoe Store — Custom Backend Store</div>
+            <div class="portfolio-desc">Database-driven footwear e-commerce web app built with PHP MVC architecture, MySQL persistence, and custom shopping cart.</div>
+            <a href="https://github.com/MahinSaiyed/PHP-SQL-shoe-store" target="_blank" class="portfolio-url">🔗 github.com/MahinSaiyed/PHP-SQL-shoe-store</a>
+          </div>
+        </div>
+
+        <!-- Custom WordPress Plugin Suite -->
+        <div class="glass-card portfolio-card reveal" data-cat="services">
+          <div class="portfolio-img" style="background:linear-gradient(135deg,#042f2e,#0f766e)">
+            <span style="z-index:1">🧩</span>
+            <div class="portfolio-overlay">
+              <a href="https://github.com/MahinSaiyed/Hello-Visitor" target="_blank" class="btn btn-primary" style="padding:8px 16px;font-size:0.78rem">View Plugin Repo →</a>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-cat">WordPress Plugin Engineering</div>
+            <div class="portfolio-title">Custom WordPress Plugin Suite (Hello-Visitor &amp; Extensions)</div>
+            <div class="portfolio-desc">Custom-built PHP WordPress plugins featuring dynamic shortcodes, clean input sanitization, and modular hook architecture.</div>
+            <a href="https://github.com/MahinSaiyed/Hello-Visitor" target="_blank" class="portfolio-url">🔗 github.com/MahinSaiyed/Hello-Visitor</a>
+          </div>
+        </div>
+
+        <!-- ESP32 Smart Motion & Distance Alert System -->
+        <div class="glass-card portfolio-card reveal" data-cat="business">
+          <div class="portfolio-img" style="background:linear-gradient(135deg,#172554,#1d4ed8)">
+            <span style="z-index:1">📡</span>
+            <div class="portfolio-overlay">
+              <a href="https://github.com/MahinSaiyed/Smart-Motion-and-Distance-Alert-System" target="_blank" class="btn btn-primary" style="padding:8px 16px;font-size:0.78rem">View Project →</a>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-cat">IoT &amp; Embedded Automation</div>
+            <div class="portfolio-title">Smart Motion &amp; Distance Alert System (ESP32 + Python)</div>
+            <div class="portfolio-desc">Real-time proximity &amp; motion telemetry system powered by ESP32 microcontrollers, ultrasonic/IMU sensors, and NeoPixel alerts.</div>
+            <a href="https://github.com/MahinSaiyed/Smart-Motion-and-Distance-Alert-System" target="_blank" class="portfolio-url">🔗 github.com/MahinSaiyed/Smart-Motion-and-Distance-Alert-System</a>
+          </div>
+        </div>
       </div>
 
       <div style="text-align:center;margin-top:60px" class="reveal">
@@ -2391,7 +2607,7 @@ body::before{
         <div class="glass-card" style="display:inline-block;padding:28px 48px">
           <div style="font-size:3rem;font-family:var(--font-display);font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px">4.9/5.0</div>
           <div class="stars" style="justify-content:center;margin-bottom:8px"><span style="font-size:1.2rem">★</span><span style="font-size:1.2rem">★</span><span style="font-size:1.2rem">★</span><span style="font-size:1.2rem">★</span><span style="font-size:1.2rem">★</span></div>
-          <div style="font-size:0.82rem;color:var(--muted)">Average rating from 40+ clients</div>
+          <div style="font-size:0.82rem;color:var(--muted)">Average rating from 45+ clients</div>
         </div>
       </div>
 
@@ -2607,6 +2823,15 @@ body::before{
               </div>
             </div>
             <div class="contact-info-card">
+              <div class="contact-info-icon" style="background:rgba(10,102,194,0.18)">
+                <svg viewBox="0 0 24 24" fill="#38d9f5" width="22" height="22"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </div>
+              <div>
+                <div class="contact-info-label">LinkedIn Profile</div>
+                <div class="contact-info-val"><a href="https://www.linkedin.com/in/mahin-saiyed" target="_blank" rel="noopener noreferrer">linkedin.com/in/mahin-saiyed</a></div>
+              </div>
+            </div>
+            <div class="contact-info-card">
               <div class="contact-info-icon" style="background:rgba(0,255,148,0.08)">🏢</div>
               <div>
                 <div class="contact-info-label">Company</div>
@@ -2621,6 +2846,10 @@ body::before{
               <a href="https://wa.me/918347874084?text=Hi! I'd like to discuss a web project." target="_blank" class="btn btn-wa">
                 <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                 Chat on WhatsApp
+              </a>
+              <a href="https://www.linkedin.com/in/mahin-saiyed" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                Connect on LinkedIn
               </a>
               <a href="mailto:saiyedwebcoders.info@gmail.com" class="btn btn-outline">
                 ✉️ Send an Email
@@ -2698,6 +2927,9 @@ body::before{
         <div class="footer-socials">
           <a href="https://wa.me/918347874084" target="_blank" class="footer-social" title="WhatsApp">
             <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/mahin-saiyed" target="_blank" rel="noopener noreferrer" class="footer-social" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
           </a>
           <a href="mailto:saiyedwebcoders.info@gmail.com" class="footer-social" title="Email">✉️</a>
           <a href="https://mahinsaiyed.netlify.app" target="_blank" class="footer-social" title="Portfolio">🌐</a>
@@ -2819,19 +3051,36 @@ animate();
 /* ============================================================
    PAGE ROUTER
    ============================================================ */
-function showPage(name) {
+function showPage(name, pushRoute = true) {
+  const validPages = ['home','about','services','portfolio','testimonials','careers','contact'];
+  if (!validPages.includes(name)) name = 'home';
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
   const page = document.getElementById('page-' + name);
   if (page) { page.classList.add('active'); }
   const navLink = document.getElementById('nav-' + name);
   if (navLink) navLink.classList.add('active');
+  if (pushRoute && window.history && window.history.replaceState) {
+    try {
+      const targetPath = name === 'home' ? '/' : '/' + name;
+      if (window.location.pathname !== targetPath) {
+        window.history.replaceState(null, '', targetPath);
+      }
+    } catch (e) {}
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(function() { initReveal(); initTilt(); }, 150);
   // Show footer
   document.getElementById('mainFooter').style.display = 'block';
   return false;
 }
+
+(function initInitialRoute() {
+  const path = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (path && ['about','services','portfolio','testimonials','careers','contact'].includes(path)) {
+    showPage(path, false);
+  }
+})();
 
 /* ============================================================
    SCROLL REVEAL
